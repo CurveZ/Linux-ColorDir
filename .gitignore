@@ -5,6 +5,8 @@
 !c.cpp
 !hdir.h
 !ReadMe.md
+!tests/
+!tests/test_colordir.py
 !assets/
 !assets/screenshot.jpg
 
