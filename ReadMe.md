@@ -40,7 +40,7 @@ other `.img` files retain their usual categorization.
 `c -h` checks the latest version at
 `https://kervels.net/colordir/colordir_ver.txt` using `curl`. The check times
 out after three seconds; help remains available if `curl` or the network is
-unavailable. The file should contain a dotted numeric version, such as `0.3`.
+unavailable. The file should contain a dotted numeric version, such as `1.0`.
 Help adapts its columns to the terminal width and may span multiple screens
 on smaller terminals.
 

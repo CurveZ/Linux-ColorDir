@@ -1,6 +1,6 @@
 //
 // Author: CurveZero
-// Version: 0.3 (Beta)
+// Version: 1.0
 // Date: May 2025
 // Description: 
 //   This program provides a colorful and emoji-enhanced directory listing tool for Linux.

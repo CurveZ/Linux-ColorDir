@@ -5,7 +5,7 @@
 // throughout the program.
 //
 // Author: CurveZero
-// Version: 0.3 (Beta)
+// Version: 1.0
 // Date: May 2025
 //
 
@@ -30,7 +30,7 @@
 
 namespace fs = std::filesystem;
 
-constexpr char COLOR_DIR_VERSION[] = "0.3";
+constexpr char COLOR_DIR_VERSION[] = "1.0";
 
 // Enumeration for file types
 // Used to categorize files based on their extensions or attributes
@@ -103,7 +103,7 @@ void printHelpLine(const std::string& text, int width, const char* color = "\033
 }
 
 std::string aboutVersionPrefix() {
-    return std::string("  DIRECTORY LISTING // v. beta ") + COLOR_DIR_VERSION;
+    return std::string("  DIRECTORY LISTING // v. ") + COLOR_DIR_VERSION;
 }
 
 void showAboutHeader(int width) {

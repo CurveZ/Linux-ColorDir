@@ -918,7 +918,7 @@ int main(int argc, char* argv[]) {
             os.close(master)
 
     def test_help_explains_journal(self):
-        self.fake_curl("0.3\n")
+        self.fake_curl("1.0\n")
         result = self.run_c("--help")
         self.assertEqual(result.returncode, 0)
         help_text = without_colors(result.stdout)
@@ -935,24 +935,24 @@ int main(int argc, char* argv[]) {
         self.assertIn("consult journal", help_text)
         self.assertIn("admin@kervels.net", help_text)
         self.assertIn("journalctl -t colordir", help_text)
-        self.assertIn("Latest version: 0.3 (up to date)", help_text)
+        self.assertIn("Latest version: 1.0 (up to date)", help_text)
         self.assertTrue(all(len(line) <= 80 for line in help_text.splitlines()))
 
     def test_help_checks_and_compares_versions(self):
         for version, expected in (
-            ("0.3\n", "up to date"),
-            ("0.3.0", "up to date"),
-            ("0.10", "update available"),
-            ("0.3.1", "update available"),
-            ("0.2", "installed version is newer"),
+            ("1.0\n", "up to date"),
+            ("1.0.0", "up to date"),
+            ("1.10", "update available"),
+            ("1.0.1", "update available"),
+            ("0.10", "installed version is newer"),
         ):
             with self.subTest(version=version):
                 self.fake_curl(version)
                 result = self.run_c("-h")
                 self.assertEqual(result.returncode, 0, result.stderr)
-                self.assertIn("v. beta 0.3", result.stdout)
+                self.assertIn("v. 1.0", result.stdout)
                 self.assertIn(f"Latest version: {version.strip()} ({expected})", result.stdout)
-                header = "  DIRECTORY LISTING // v. beta 0.3"
+                header = "  DIRECTORY LISTING // v. 1.0"
                 status = f"Latest version: {version.strip()} ({expected})"
                 separator = "  |  " if len(header) + 5 + len(status) <= 80 else "\n  "
                 self.assertIn(header + separator + status, without_colors(result.stdout))
@@ -962,7 +962,7 @@ int main(int argc, char* argv[]) {
                 self.assertIn("3", arguments)
 
     def test_help_adapts_to_terminal_width(self):
-        self.fake_curl("0.3\n")
+        self.fake_curl("1.0\n")
         for width in (80, 40):
             with self.subTest(width=width):
                 help_text = self.help_on_terminal(width)
@@ -1007,7 +1007,7 @@ int main(int argc, char* argv[]) {
         self.assertIn("--help", normalized)
 
     def test_help_column_threshold(self):
-        self.fake_curl("0.3\n")
+        self.fake_curl("1.0\n")
         wide_lines = self.help_on_terminal(80).splitlines()
         paired = [line for line in wide_lines if "--wide" in line or "--total" in line
                   or "--help" in line]
@@ -1025,8 +1025,8 @@ int main(int argc, char* argv[]) {
     def test_help_reports_unavailable_or_invalid_version(self):
         for response, code, message in (
             ("", 22, "request failed"),
-            ("0.3\nother", 0, "Invalid version data"),
-            ("0.3\033[31m", 0, "Invalid version data"),
+            ("1.0\nother", 0, "Invalid version data"),
+            ("1.0\033[31m", 0, "Invalid version data"),
             ("1" * 1025, 0, "Invalid version data"),
         ):
             with self.subTest(response=response[:20], code=code):
@@ -1034,7 +1034,7 @@ int main(int argc, char* argv[]) {
                 result = self.run_c("--help")
                 self.assertEqual(result.returncode, 0)
                 self.assertIn(message, result.stdout)
-                self.assertIn("DIRECTORY LISTING // v. beta 0.3  |  Version check unavailable",
+                self.assertIn("DIRECTORY LISTING // v. 1.0  |  Version check unavailable",
                               without_colors(result.stdout))
                 self.assertNotIn("Latest version:", result.stdout)
         (self.directory / "curl").unlink()
@@ -1043,7 +1043,7 @@ int main(int argc, char* argv[]) {
         self.assertIn("curl is missing or the request failed", result.stdout)
 
     def test_normal_listing_does_not_check_version(self):
-        self.fake_curl("0.3")
+        self.fake_curl("1.0")
         result = self.run_c("-l", self.directory)
         self.assertEqual(result.returncode, 0)
         self.assertFalse((self.directory / "curl-args").exists())
